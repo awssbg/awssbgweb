@@ -38,7 +38,7 @@
         letter-spacing: -.05em;
         text-wrap: balance;
       }
-      svg {
+      .tile-cluster {
         display: block;
         width: 100%;
         max-width: 32rem;
@@ -46,58 +46,112 @@
         justify-self: end;
         fill: #000;
       }
+      .tile-definitions { position: absolute; width: 0; height: 0; }
+      .tile-band { display: none; }
       footer {
         padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
         color: #b7b7b7;
         font-size: .8125rem;
         line-height: 1.5;
       }
-      @media (max-width: 48rem) {
+      @media (max-width: 48rem), (orientation: landscape) and (max-height: 30rem) and (max-width: 60rem) and (pointer: coarse) {
         main {
+          --tile: clamp(3.25rem, 15.5vw, 4.25rem);
           grid-template-columns: minmax(0, 1fr);
-          align-content: center;
-          gap: clamp(2rem, 7vw, 3.5rem);
+          grid-template-rows: minmax(var(--tile), 1fr) auto minmax(var(--tile), 1fr);
+          align-items: stretch;
+          row-gap: clamp(1.5rem, 4svh, 2.25rem);
+          padding: max(1rem, env(safe-area-inset-top)) 0 1.5rem;
         }
-        svg {
-          grid-row: 1;
-          width: min(65%, 18rem);
-          justify-self: center;
+        .tile-cluster { display: none; }
+        .tile-band {
+          display: block;
+          position: relative;
+          overflow: hidden;
+          pointer-events: none;
         }
-        h1 { font-size: clamp(2rem, 10vw, 4.6rem); }
+        .tile-band svg {
+          position: absolute;
+          width: var(--tile);
+          height: var(--tile);
+          top: calc((100% - var(--tile)) * var(--offset));
+        }
+        .upper .circle { left: 15%; --offset: .18; }
+        .upper .dots { right: 7%; --offset: .48; }
+        .upper .arc { left: calc(var(--tile) * -.14); --offset: .96; }
+        .lower .trio { right: calc(var(--tile) * -.1); --offset: .04; }
+        .lower .halves { left: 9%; --offset: .46; }
+        .lower .lobes { right: 26%; --offset: .93; }
+        h1 {
+          margin-inline: auto;
+          max-width: min(14ch, calc(100% - 2rem));
+          text-align: center;
+          font-size: clamp(2rem, 10.5vw, 2.625rem);
+        }
+        footer {
+          text-align: center;
+          text-wrap: balance;
+          padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+          padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+        }
+        @media (max-height: 36rem) {
+          main {
+            --tile: clamp(2.5rem, 10svh, 3.25rem);
+            row-gap: 1.5rem;
+            padding-block: max(.5rem, env(safe-area-inset-top)) 1rem;
+          }
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Website under maintenance.</h1>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" aria-hidden="true" focusable="false">
-        <g transform="translate(100 0)">
+    <svg class="tile-definitions" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="circle">
           <rect width="100" height="100" fill="#B153FF"/>
           <circle cx="50" cy="50" r="25"/>
         </g>
-        <g transform="translate(200 0)">
+        <g id="dots">
           <rect width="100" height="100" fill="#0878FF"/>
           <circle cx="50" cy="50" r="16"/>
           <circle cx="27" cy="27" r="12"/><circle cx="73" cy="27" r="12"/>
           <circle cx="27" cy="73" r="12"/><circle cx="73" cy="73" r="12"/>
         </g>
-        <g transform="translate(0 100)">
+        <g id="arc">
           <rect width="100" height="100" fill="#FF6200"/>
           <path d="M25 75a50 50 0 0 1 50-50v22a28 28 0 0 0-28 28z"/>
         </g>
-        <g transform="translate(200 100)">
+        <g id="trio">
           <rect width="100" height="100" fill="#6EE851"/>
           <circle cx="50" cy="29" r="16"/><circle cx="32" cy="60" r="16"/><circle cx="68" cy="60" r="16"/>
         </g>
-        <g transform="translate(100 200)">
+        <g id="halves">
           <rect width="100" height="100" fill="#FF4D8B"/>
           <path d="M21 23a27 27 0 0 1 0 54zM79 23a27 27 0 0 0 0 54z"/>
         </g>
-        <g transform="translate(300 200)">
+        <g id="lobes">
           <rect width="100" height="100" fill="#B153FF"/>
           <path transform="rotate(42 50 50)" d="M14 50a15 15 0 0 1 25-11q11 10 22 0a15 15 0 1 1 0 22q-11-10-22 0A15 15 0 0 1 14 50z"/>
         </g>
+      </defs>
+    </svg>
+    <main>
+      <div class="tile-band upper" aria-hidden="true">
+        <svg class="circle" viewBox="0 0 100 100" focusable="false"><use href="#circle"/></svg>
+        <svg class="dots" viewBox="0 0 100 100" focusable="false"><use href="#dots"/></svg>
+        <svg class="arc" viewBox="0 0 100 100" focusable="false"><use href="#arc"/></svg>
+      </div>
+      <h1>Website under maintenance.</h1>
+      <svg class="tile-cluster" viewBox="0 0 400 300" width="400" height="300" aria-hidden="true" focusable="false">
+        <use href="#circle" x="100"/><use href="#dots" x="200"/>
+        <use href="#arc" y="100"/><use href="#trio" x="200" y="100"/>
+        <use href="#halves" x="100" y="200"/><use href="#lobes" x="300" y="200"/>
       </svg>
+      <div class="tile-band lower" aria-hidden="true">
+        <svg class="trio" viewBox="0 0 100 100" focusable="false"><use href="#trio"/></svg>
+        <svg class="halves" viewBox="0 0 100 100" focusable="false"><use href="#halves"/></svg>
+        <svg class="lobes" viewBox="0 0 100 100" focusable="false"><use href="#lobes"/></svg>
+      </div>
     </main>
     <footer>© 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.</footer>
     <script type="module">
