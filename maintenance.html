@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <title>Under maintenance | AWS SBG LBSCEK</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        background: #080808;
+        color: #fff;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+      }
+      main, footer {
+        width: 100%;
+        max-width: 100rem;
+        margin-inline: auto;
+        padding-inline: clamp(1.25rem, 6.5vw, 7rem);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: clamp(2rem, 4vw, 5rem);
+        align-items: center;
+        padding-block: clamp(3.5rem, 8vh, 7rem);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(3.4rem, 6.1vw, 6.75rem);
+        font-weight: 700;
+        line-height: 1.01;
+        letter-spacing: -.05em;
+        text-wrap: balance;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        max-width: 32rem;
+        height: auto;
+        justify-self: end;
+        fill: #000;
+      }
+      footer {
+        padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+        color: #b7b7b7;
+        font-size: .8125rem;
+        line-height: 1.5;
+      }
+      @media (max-width: 48rem) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: center;
+          gap: clamp(2rem, 7vw, 3.5rem);
+        }
+        svg {
+          grid-row: 1;
+          width: min(65%, 18rem);
+          justify-self: center;
+        }
+        h1 { font-size: clamp(2rem, 10vw, 4.6rem); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Website under maintenance.</h1>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" aria-hidden="true" focusable="false">
+        <g transform="translate(100 0)">
+          <rect width="100" height="100" fill="#B153FF"/>
+          <circle cx="50" cy="50" r="25"/>
+        </g>
+        <g transform="translate(200 0)">
+          <rect width="100" height="100" fill="#0878FF"/>
+          <circle cx="50" cy="50" r="16"/>
+          <circle cx="27" cy="27" r="12"/><circle cx="73" cy="27" r="12"/>
+          <circle cx="27" cy="73" r="12"/><circle cx="73" cy="73" r="12"/>
+        </g>
+        <g transform="translate(0 100)">
+          <rect width="100" height="100" fill="#FF6200"/>
+          <path d="M25 75a50 50 0 0 1 50-50v22a28 28 0 0 0-28 28z"/>
+        </g>
+        <g transform="translate(200 100)">
+          <rect width="100" height="100" fill="#6EE851"/>
+          <circle cx="50" cy="29" r="16"/><circle cx="32" cy="60" r="16"/><circle cx="68" cy="60" r="16"/>
+        </g>
+        <g transform="translate(100 200)">
+          <rect width="100" height="100" fill="#FF4D8B"/>
+          <path d="M21 23a27 27 0 0 1 0 54zM79 23a27 27 0 0 0 0 54z"/>
+        </g>
+        <g transform="translate(300 200)">
+          <rect width="100" height="100" fill="#B153FF"/>
+          <path transform="rotate(42 50 50)" d="M14 50a15 15 0 0 1 25-11q11 10 22 0a15 15 0 1 1 0 22q-11-10-22 0A15 15 0 0 1 14 50z"/>
+        </g>
+      </svg>
+    </main>
+    <footer>© 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.</footer>
+    <script type="module">
+      // Supabase consumes callback credentials from the original URL and persists the session.
+      const path = location.pathname.replace(/\/$/, '');
+      const callback = path === '/auth/callback' || path === '/certification-practice/auth/callback';
+      const practice = path === '/certification-practice' || path === '/certification-practice.html';
+      const params = new URLSearchParams(location.search);
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      if (callback || (practice && (params.has('code') || fragment.has('access_token')))) {
+        await import('/supabase-public-config.js');
+        await import('/certification-services.js');
+      }
+    </script>
+  </body>
+</html>
